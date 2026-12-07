@@ -26,6 +26,14 @@
       "depNameTemplate": "aws/aws-cli",
       "datasourceTemplate": "github-tags",
       "versioningTemplate": "semver"
+    },
+    {
+      "description": "Oracle tool images pinned in scripts/validate.sh (#20 Task 3)",
+      "customType": "regex",
+      "managerFilePatterns": ["/^scripts/validate\\.sh$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[A-Z_]+=\"[^\"]+:(?<currentValue>[^\"]+)\""
+      ]
     }
   ],
   "packageRules": [
@@ -66,16 +74,6 @@
       "description": "The image bundles AWS CLI v2 (ADR-0017); v1 tags and a future v3 are not candidates",
       "matchDepNames": ["aws/aws-cli"],
       "allowedVersions": ">=2.0.0 <3.0.0"
-    }
-  ],
-  "customManagers": [
-    {
-      "description": "Oracle tool images pinned in scripts/validate.sh (#20 Task 3)",
-      "customType": "regex",
-      "managerFilePatterns": ["/^scripts/validate\\.sh$/"],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[A-Z_]+=\"[^\"]+:(?<currentValue>[^\"]+)\""
-      ]
     }
   ]
 }
